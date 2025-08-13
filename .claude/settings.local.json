@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir:*)",
+      "Bash(pip install:*)",
+      "Bash(python test:*)",
+      "Bash(python:*)",
+      "Bash(PYTHONPATH=. python test_weak_order.py)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

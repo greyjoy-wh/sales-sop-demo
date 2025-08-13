@@ -1,0 +1,36 @@
+{
+    "llm_settings": {
+        "default_provider": "openai",
+        "providers": {
+            "openai": {
+                "api_key": "your-openai-api-key",
+                "model": "gpt-4-turbo-preview",
+                "temperature": 0.7,
+                "max_tokens": 2000
+            },
+            "anthropic": {
+                "api_key": "your-anthropic-api-key",
+                "model": "claude-3-opus-20240229",
+                "temperature": 0.7,
+                "max_tokens": 2000
+            },
+            "deepseek": {
+                "api_key": "your-deepseek-api-key",
+                "base_url": "https://api.deepseek.com/v1",
+                "model": "deepseek-chat",
+                "temperature": 0.7,
+                "max_tokens": 2000
+            }
+        }
+    },
+    "sop_settings": {
+        "sop_file": "sop_data.json",
+        "timeout_check_interval": 60,
+        "default_timeout_hours": 24
+    },
+    "conversation_settings": {
+        "history_limit": 50,
+        "save_conversations": true,
+        "conversation_log_dir": "conversations"
+    }
+}

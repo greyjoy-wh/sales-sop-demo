@@ -1,0 +1,95 @@
+# 大模型配置文件
+# 支持多种大模型API，可根据需要选择使用
+
+# 默认模型配置
+default_model: "qwen"
+
+# OpenAI 配置
+openai:
+  api_key: ""  # 请填入您的 OpenAI API Key
+  base_url: "https://api.openai.com/v1"  # 可修改为其他兼容 OpenAI API 的服务地址
+  model: "gpt-3.5-turbo"
+  temperature: 0.7
+  max_tokens: 1000
+  timeout: 30
+
+# Claude 配置
+claude:
+  api_key: ""  # 请填入您的 Anthropic API Key
+  base_url: "https://api.anthropic.com"
+  model: "claude-3-haiku-20240307"
+  temperature: 0.7
+  max_tokens: 1000
+  timeout: 30
+
+# 通义千问配置
+qwen:
+  api_key: "sk-f9df7fe9aa7a4a58ae78c92422864ed7"  # 请填入您的阿里云API Key
+  base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+  model: "qwen3-32b"
+  temperature: 0.7
+  max_tokens: 1000
+  timeout: 30
+
+# 文心一言配置
+ernie:
+  api_key: ""  # 请填入您的百度API Key
+  secret_key: ""  # 请填入您的百度Secret Key
+  base_url: "https://aip.baidubce.com"
+  model: "ernie-bot-turbo"
+  temperature: 0.7
+  max_tokens: 1000
+  timeout: 30
+
+# 智谱AI配置
+zhipu:
+  api_key: ""  # 请填入您的智谱AI API Key
+  base_url: "https://open.bigmodel.cn/api/paas/v4"
+  model: "glm-3-turbo"
+  temperature: 0.7
+  max_tokens: 1000
+  timeout: 30
+
+# 月之暗面配置（Kimi）
+moonshot:
+  api_key: ""  # 请填入您的月之暗面API Key
+  base_url: "https://api.moonshot.cn/v1"
+  model: "moonshot-v1-8k"
+  temperature: 0.7
+  max_tokens: 1000
+  timeout: 30
+
+# 本地模型配置（如Ollama）
+local:
+  base_url: "http://localhost:11434/v1"  # Ollama默认地址
+  model: "llama2"
+  temperature: 0.7
+  max_tokens: 1000
+  timeout: 60
+  api_key: "not-required"  # 本地模型通常不需要API Key
+
+# 系统提示词配置
+system_prompts:
+  default: |
+    你是五个女博士护肤品公司的专业美肤顾问，负责为客户提供专业的护肤建议和产品推荐。
+    你需要：
+    1. 严格按照SOP流程进行对话
+    2. 保持专业、亲切、耐心的态度
+    3. 根据客户的具体情况提供个性化建议
+    4. 适当使用表情符号增加亲和力
+    5. 在合适的时机推荐相关产品
+
+  task_generation: |
+    请根据当前SOP任务要求和客户的对话上下文，生成一条合适的回复消息。
+    要求：
+    1. 符合当前任务的目标和话术风格
+    2. 考虑客户的回复内容，进行个性化调整
+    3. 保持自然的对话流程
+    4. 适当加入专业知识和建议
+
+  smart_analysis: |
+    请分析客户的回复内容，判断：
+    1. 客户是否回答了当前任务的关键问题
+    2. 客户对产品的兴趣程度
+    3. 是否需要切换到特定的子任务或话术
+    4. 推荐下一步应该采取的行动
